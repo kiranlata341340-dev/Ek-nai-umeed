@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ek Nai Umeed | एक नई उम्मीद</title>
+<meta name="description" content="Ek Nai Umeed — सवाल पूछने वाली पत्रकारिता। शिक्षा, शासन, पर्यावरण पर सच्ची, तथ्य-आधारित रिपोर्टिंग।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1a17;
+    --paper:#efe8da;
+    --paper-dim:#e2d9c6;
+    --flame:#e8a33d;
+    --flame-deep:#c9761f;
+    --ember:#8c2f1f;
+    --line: rgba(28,26,23,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Noto Sans Devanagari','Noto Sans',sans-serif;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    letter-spacing:0.2px;
+  }
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+  }
+  a{color:inherit;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(239,232,218,0.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-size:1.05rem; font-weight:700;}
+  .navlinks{display:flex; gap:28px; font-size:0.92rem;}
+  .navlinks a{text-decoration:none; opacity:0.75; transition:opacity .2s;}
+  .navlinks a:hover{opacity:1;}
+  @media(max-width:640px){ .navlinks{display:none;} }
+
+  /* ---------- Flame (signature element) ---------- */
+  .diya{position:relative; width:14px; height:20px; flex-shrink:0;}
+  .diya .flame{
+    position:absolute; bottom:0; left:50%;
+    width:9px; height:16px;
+    background:radial-gradient(circle at 50% 70%, #fff3d6 0%, var(--flame) 40%, var(--flame-deep) 75%, transparent 100%);
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    transform:translateX(-50%);
+    animation:flicker 2.6s ease-in-out infinite;
+    filter:drop-shadow(0 0 6px rgba(232,163,61,0.6));
+  }
+  @keyframes flicker{
+    0%,100%{ transform:translateX(-50%) scaleY(1) rotate(0deg); }
+    25%{ transform:translateX(-52%) scaleY(1.05) rotate(-3deg); }
+    50%{ transform:translateX(-48%) scaleY(0.94) rotate(2deg); }
+    75%{ transform:translateX(-51%) scaleY(1.02) rotate(-1deg); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .diya .flame{animation:none;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:100px 0 80px;
+    position:relative;
+  }
+  .eyebrow{
+    display:flex; align-items:center; gap:10px;
+    color:var(--flame-deep); margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 4.2rem);
+    line-height:1.08;
+    margin-bottom:22px;
+  }
+  .hero h1 .accent{color:var(--flame-deep);}
+  .hero .tagline{
+    font-size:clamp(1.1rem,2.4vw,1.4rem);
+    max-width:640px;
+    color:#4a453d;
+    margin-bottom:36px;
+    font-weight:500;
+  }
+  .cta-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:0.95rem;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{
+    background:var(--ink); color:var(--paper);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(28,26,23,0.25);}
+  .btn-ghost{
+    border:1.5px solid var(--ink); color:var(--ink);
+  }
+  .btn-ghost:hover{background:var(--ink); color:var(--paper);}
+
+  /* ---------- Divider ---------- */
+  .divider{
+    display:flex; align-items:center; gap:14px;
+    margin:0 0 60px;
+    color:var(--flame-deep);
+  }
+  .divider .line{flex:1; height:1px; background:var(--line);}
+
+  /* ---------- Mission ---------- */
+  section{padding:70px 0;}
+  .mission-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:48px;
+  }
+  @media(max-width:720px){ .mission-grid{grid-template-columns:1fr;} }
+  .mission h2{font-size:2rem; margin-bottom:20px;}
+  .mission p{color:#4a453d; font-size:1.02rem; max-width:46ch;}
+  .pillars{display:flex; flex-direction:column; gap:22px;}
+  .pillar{
+    display:flex; gap:16px; align-items:flex-start;
+    padding-bottom:20px; border-bottom:1px solid var(--line);
+  }
+  .pillar:last-child{border-bottom:none;}
+  .pillar .num{font-family:'JetBrains Mono',monospace; color:var(--flame-deep); font-size:0.85rem; padding-top:3px;}
+  .pillar h3{font-size:1.08rem; margin-bottom:4px;}
+  .pillar p{color:#5c574d; font-size:0.94rem;}
+
+  /* ---------- Topics ---------- */
+  .topics{background:var(--paper-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .topics h2{font-size:2rem; margin-bottom:8px;}
+  .topics .sub{color:#5c574d; margin-bottom:40px;}
+  .topic-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:2px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  @media(max-width:640px){ .topic-grid{grid-template-columns:1fr;} }
+  .topic-card{
+    background:var(--paper-dim);
+    padding:28px;
+    transition:background .2s ease;
+  }
+  .topic-card:hover{background:var(--paper);}
+  .topic-card .mono{color:var(--flame-deep); display:block; margin-bottom:10px;}
+  .topic-card h3{font-size:1.15rem; margin-bottom:8px;}
+  .topic-card p{color:#5c574d; font-size:0.92rem;}
+
+  /* ---------- Episodes ---------- */
+  .episodes h2{font-size:2rem; margin-bottom:8px;}
+  .episodes .sub{color:#5c574d; margin-bottom:40px; max-width:56ch;}
+  .ep-list{display:flex; flex-direction:column;}
+  .ep{
+    display:flex; gap:24px; align-items:flex-start;
+    padding:24px 0; border-bottom:1px solid var(--line);
+  }
+  .ep:first-child{border-top:1px solid var(--line);}
+  .ep .diya{margin-top:6px;}
+  .ep h3{font-size:1.08rem; margin-bottom:6px; font-weight:600;}
+  .ep p{color:#5c574d; font-size:0.92rem;}
+
+  /* ---------- CTA / Contact ---------- */
+  .contact{
+    background:var(--ink); color:var(--paper);
+    border-radius:14px;
+    margin:0 24px 90px;
+    padding:64px 40px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .contact .wrap{max-width:640px; padding:0;}
+  .contact h2{font-size:clamp(1.7rem,4vw,2.4rem); margin-bottom:16px;}
+  .contact p{color:rgba(239,232,218,0.72); margin-bottom:34px;}
+  .social-row{display:flex; justify-content:center; gap:14px; flex-wrap:wrap;}
+  .social-row a{
+    padding:12px 22px; border:1.5px solid rgba(239,232,218,0.35);
+    border-radius:6px; text-decoration:none; font-weight:600; font-size:0.9rem;
+    transition:all .2s ease;
+  }
+  .social-row a:hover{background:var(--paper); color:var(--ink); border-color:var(--paper);}
+
+  footer{
+    padding:36px 0 60px;
+    text-align:center;
+    color:#7a7468;
+    font-size:0.85rem;
+  }
+  footer .flame-line{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    margin-bottom:14px; color:var(--flame-deep); font-weight:600;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <div class="diya"><div class="flame"></div></div>
+      Ek Nai Umeed
+    </div>
+    <div class="navlinks">
+      <a href="#mission">परिचय</a>
+      <a href="#topics">विषय</a>
+      <a href="#episodes">वीडियो</a>
+      <a href="#contact">संपर्क</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">
+      <div class="diya"><div class="flame"></div></div>
+      <span class="mono">सत्य आधारित पत्रकारिता</span>
+    </div>
+    <h1>सवाल पूछना बंद नहीं करेंगे,<br><span class="accent">जब तक जवाब न मिले।</span></h1>
+    <p class="tagline">"उम्मीद तब तक ज़िंदा है — जब तक सवाल ज़िंदा है।" शिक्षा, शासन और पर्यावरण पर ज़मीनी हकीकत — बिना डर, बिना पक्षपात।</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#episodes">वीडियो देखें</a>
+      <a class="btn btn-ghost" href="#contact">जुड़ें</a>
+    </div>
+  </div>
+</header>
+
+<section id="mission">
+  <div class="wrap">
+    <div class="divider"><span class="mono">क्यों</span><div class="line"></div></div>
+    <div class="mission-grid">
+      <div class="mission">
+        <h2>सिर्फ समस्या नहीं,<br>रास्ता भी।</h2>
+        <p>Ek Nai Umeed ग्रामीण और अर्ध-शहरी भारत की उन कहानियों को सामने लाता है जिन्हें अक्सर नज़रअंदाज़ किया जाता है — स्कूलों की हालत से लेकर नदियों के हाल तक। हर रिपोर्ट तथ्यों पर टिकी होती है, और हर समस्या के साथ समाधान की बात भी होती है।</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <span class="num">०१</span>
+          <div><h3>शिक्षा</h3><p>सरकारी स्कूलों की ज़मीनी हकीकत, शिक्षकों की कमी, नामांकन का संकट।</p></div>
+        </div>
+        <div class="pillar">
+          <span class="num">०२</span>
+          <div><h3>शासन</h3><p>नीतियाँ, जवाबदेही और वे वादे जो अधूरे रह गए।</p></div>
+        </div>
+        <div class="pillar">
+          <span class="num">०३</span>
+          <div><h3>पर्यावरण</h3><p>नदियाँ, बाढ़, प्रदूषण — और असल समाधान क्या हो सकते हैं।</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="topics" class="topics">
+  <div class="wrap">
+    <h2>हम किन सवालों को उठाते हैं</h2>
+    <p class="sub">हर वीडियो एक सवाल से शुरू होता है — और उम्मीद के साथ खत्म।</p>
+    <div class="topic-grid">
+      <div class="topic-card">
+        <span class="mono">रिपोर्ट</span>
+        <h3>ग्रामीण स्वास्थ्य संकट</h3>
+        <p>PHC और CHC में विशेषज्ञ डॉक्टरों की कमी — असली आंकड़े, असली कहानियाँ।</p>
+      </div>
+      <div class="topic-card">
+        <span class="mono">जांच</span>
+        <h3>परीक्षा और पेपर लीक</h3>
+        <p>भर्ती परीक्षाओं में धांधली और राजनीतिक जवाबदेही की पड़ताल।</p>
+      </div>
+      <div class="topic-card">
+        <span class="mono">विश्लेषण</span>
+        <h3>संविधान और अधिकार</h3>
+        <p>आरक्षण, आरटीआई और न्यायिक जवाबदेही पर आसान भाषा में समझ।</p>
+      </div>
+      <div class="topic-card">
+        <span class="mono">फील्ड रिपोर्ट</span>
+        <h3>बाढ़ और नदियाँ</h3>
+        <p>असम की बाढ़ से गंगा प्रदूषण तक — दुनिया के मॉडल से तुलना।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="episodes" class="episodes">
+  <div class="wrap">
+    <div class="divider"><span class="mono">हालिया</span><div class="line"></div></div>
+    <h2>ताज़ा वीडियो</h2>
+    <p class="sub">यहां अपने YouTube एपिसोड के शीर्षक और लिंक जोड़ें — जैसे-जैसे नए वीडियो आएं, इस लिस्ट में जोड़ते जाएं।</p>
+    <div class="ep-list">
+      <div class="ep">
+        <div class="diya"><div class="flame"></div></div>
+        <div><h3>[वीडियो शीर्षक यहाँ डालें]</h3><p>[छोटा विवरण — किस सवाल से शुरुआत होती है]</p></div>
+      </div>
+      <div class="ep">
+        <div class="diya"><div class="flame"></div></div>
+        <div><h3>[वीडियो शीर्षक यहाँ डालें]</h3><p>[छोटा विवरण — किस सवाल से शुरुआत होती है]</p></div>
+      </div>
+      <div class="ep">
+        <div class="diya"><div class="flame"></div></div>
+        <div><h3>[वीडियो शीर्षक यहाँ डालें]</h3><p>[छोटा विवरण — किस सवाल से शुरुआत होती है]</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div id="contact" class="contact">
+    <div class="wrap">
+      <h2>सवाल आपके पास भी हैं?</h2>
+      <p>चैनल से जुड़ें, वीडियो देखें, और अपनी कहानी हमें भेजें।</p>
+      <div class="social-row">
+        <a href="#" target="_blank" rel="noopener">YouTube पर देखें</a>
+        <a href="#" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" target="_blank" rel="noopener">Contact / ईमेल</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="flame-line">
+      <div class="diya"><div class="flame"></div></div>
+      उम्मीद तब तक ज़िंदा है — जब तक सवाल ज़िंदा है
+    </div>
+    © 2026 Ek Nai Umeed. सभी अधिकार सुरक्षित।
+  </div>
+</footer>
+
+</body>
+</html>
